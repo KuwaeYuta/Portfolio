@@ -184,3 +184,240 @@ html {
   font-size: 0.8rem;
   border-top: 1px solid var(--border-color);
 }
+
+/*/////////////////////////////////////////////////////////////////////*/
+/*                             work01                                  */
+/*/////////////////////////////////////////////////////////////////////*/
+
+/* ========================================
+   Work Detail Page
+======================================== */
+
+/* ページ全体 */
+.work-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 px 70px 25px;
+}
+
+/* ========================================
+   作品ヘッダー
+======================================== */
+
+.work-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+/* タイトル部分 */
+.work-hero {
+    position: relative;
+
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+
+    height: 450px;
+    background-color: #17283f;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+}
+
+/* 作品タイトル */
+.work-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* 丸い作品アイコン */
+.work-icon {
+   position : absolute;
+
+    width: 250px;
+    height: 250px;
+
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background-color: #171717;
+    border: 7px solid #ffffff;
+}
+
+.work-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.work-subtitle {
+    color: var(--text-sub);
+    font-size: 0.95rem;
+    margin-bottom: 35px;
+}
+
+/* 作品情報 */
+.work-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+
+    padding-top: 150px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+}
+
+.info-label {
+    color: var(--text-sub);
+    font-size: 0.75rem;
+}
+
+.info-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* ========================================
+   作品紹介セクション
+======================================== */
+
+.work-section {
+    margin-bottom: 75px;
+}
+
+.work-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.work-section h3 {
+    font-size: 1.15rem;
+    margin: 30px 0 15px;
+}
+
+.work-section p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* メイン画像 */
+.work-main-image {
+    margin-top: 30px;
+}
+
+.work-main-image img {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* ========================================
+   担当箇所
+======================================== */
+
+.work-list {
+    padding-left: 25px;
+    line-height: 2;
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   画像ギャラリー
+======================================== */
+
+.work-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.work-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+/* ========================================
+   GitHub
+======================================== */
+
+.github-link {
+    display: inline-block;
+    color: var(--accent-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.github-link:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   トップページへ戻る
+======================================== */
+
+.back-link {
+    text-align: center;
+    margin-top: 80px;
+}
+
+.back-link a {
+    color: var(--text-sub);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link a:hover {
+    color: var(--accent-color);
+}
+
+/* ========================================
+   スマートフォン対応
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    .work-container {
+        padding: 45px 20px;
+    }
+
+    .work-header {
+        margin-bottom: 60px;
+    }
+
+    .work-title {
+        font-size: 1.8rem;
+    }
+
+    .work-info {
+        gap: 25px;
+    }
+
+    .work-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .work-section {
+        margin-bottom: 55px;
+    }
+}
