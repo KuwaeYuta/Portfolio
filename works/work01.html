@@ -18,7 +18,7 @@
             <!-- タイトル部分 -->
             <div class="work-hero">
                 <h1 class="work-title">Knight of Ruins</h1>
-                <p class="work-subtitle">3D Action Game</p>
+                <p class="work-subtitle">3Dアクションゲーム</p>
 
                 <!-- 作品アイコン -->
                 <div class="work-icon">
@@ -30,23 +30,31 @@
             <div class="work-info">
 
                 <div class="info-item">
-                    <span class="info-label">Development</span>
-                    <span class="info-value">2026</span>
+                    <span class="info-label">制作期間</span>
+                    <span class="info-value">2026/5ヵ月</span>
                 </div>
 
                 <div class="info-item">
-                    <span class="info-label">Engine</span>
-                    <span class="info-value">Unreal Engine 5</span>
+                    <span class="info-label">使用ツール</span>
+                    <span class="info-value">
+                        Unreal Engine 5<br>
+                        Visual Studio 2022
+                    </span>
                 </div>
 
                 <div class="info-item">
-                    <span class="info-label">Language</span>
-                    <span class="info-value">C++</span>
+                    <span class="info-label">使用言語</span>
+                    <span class="info-value">C,C++</span>
                 </div>
 
                 <div class="info-item">
-                    <span class="info-label">Role</span>
-                    <span class="info-value">Boss Enemy AI</span>
+                    <span class="info-label">制作人数</span>
+                    <span class="info-value">4人</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">担当箇所</span>
+                    <span class="info-value">Bossキャラクター</span>
                 </div>
 
             </div>
@@ -60,14 +68,13 @@
             <h2>作品概要</h2>
 
             <p>
-                Knight of Ruins は、Unreal Engine 5 を使用して制作した
-                3Dアクションゲームです。
+                このゲームは、Unreal Engine 5 を使用してチームで制作した3Dアクションゲームです。<br>
                 プレイヤーが敵と戦いながらステージを攻略していきます。
             </p>
 
             <!-- メイン画像 -->
             <div class="work-main-image">
-                <img src="../images/work01/thumbnail.png" alt="Knight of Ruins Gameplay">
+                <img src="../images/work01/InGame01.png" alt="Knight of Ruins Gameplay">
             </div>
 
         </section>
@@ -92,17 +99,31 @@
         </section>
 
 
-        <!-- 実装内容 -->
+        <!-- 実装内容、工夫したこと -->
         <section class="work-section">
 
-            <h2>実装内容</h2>
+            <h2>工夫したこと</h2>
 
-            <h3>Boss Enemy AI</h3>
+            <h3>1.Baseを活用した共通処理設計</h3>
 
             <p>
-                ボス敵の行動を制御するAIを実装しました。
-                プレイヤーとの距離や状況に応じて行動を切り替える
-                仕組みを構築しています。
+                BaseCharacterを基盤とし、各キャラクターに共通する処理や動作はBaseCharacterに集約する設計を意識しました。
+            </p>
+
+            <div class="work-gallery">
+
+                <img src="../images/work01/screenshot01.png" alt="Boss Enemy AI Screenshot">
+
+                <img src="../images/work01/screenshot02.png" alt="Boss Enemy AI Screenshot">
+
+            </div>
+
+            <h3>2.キャラクターの動き</h3>
+
+            <h4>振り向き処理</h4>
+
+            <p>
+               大型キャラクターを意識した動き、振り向く際に首から振り向きその後体がついてくるという動き
             </p>
 
             <div class="work-gallery">

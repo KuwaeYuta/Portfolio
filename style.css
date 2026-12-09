@@ -312,6 +312,11 @@ html {
     margin: 30px 0 15px;
 }
 
+.work-section h4 {
+    font-size: 1.0rem;
+    margin: 30px 0 15px;
+}
+
 .work-section p {
     font-size: 0.95rem;
     line-height: 1.9;
