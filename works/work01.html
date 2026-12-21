@@ -72,10 +72,17 @@
                 プレイヤーが敵と戦いながらステージを攻略していきます。
             </p>
 
-            <!-- メイン画像 -->
+            <!-- メイン動画 -->
             <div class="work-main-image">
-                <img src="../images/work01/InGame01.png" alt="Knight of Ruins Gameplay">
+
+                <video controls muted playsinline>
+                    <source src="../images/work01/Movies/4U_Movie.mp4" type="video/mp4">
+                    お使いのブラウザは動画に対応していません。
+                </video>
+
             </div>
+
+
 
         </section>
 
@@ -125,32 +132,85 @@
 
             <h4>振り向き処理</h4>
 
-            <p>
-                大型キャラクターらしい重量感のある動きを表現するため、首が先に動き、その後に胴体が追従する振り向き処理を実装しました。<br>
+            <p class="turn-intro">
+                大型キャラクターがPlayerへ振り向く際、全身が同時に回転すると動きが機械的に見えやすい点が課題でした。<br>
+                そこで、首と胴体の回転に時間差を設け、重量感のある振り向き動作を目指しました。
+                <!-- 大型キャラクターらしい重量感のある動きを表現するため、首が先に動き、その後に胴体が追従する振り向き処理を実装しました。<br>
                 首のボーンをPlayerの方向に追従させ、胴体の回転に時間差を設けました。<br>
-                これにより、Playerを注視しながら、自然でリアルな振り向き動作を実現しました。            
+                これにより、Playerを注視しながら、自然でリアルな振り向き動作を実現しました。 -->
             </p>
 
-            <div class="work-gallery">
+            <!-- 振り向き処理：実際の画面と処理の流れ -->
+            <div class="turn-overview">
 
-                <img src="../images/work01/InGame01.png" alt="Boss Enemy AI Screenshot">
+                <figure class="turn-image">
+                    <img src="../images/work01/Turning_around.png" alt="振り向き途中のBossEnemy" class="zoom-image">
+                    <figcaption>① ゲーム内での振り向き動作</figcaption>
+                </figure>
 
-                <img src="../images/work01/InGame01.png" alt="Boss Enemy AI Screenshot">
+                <div class="turn-flow">
+                    <h5>② 処理の仕組み</h5>
 
-             </div>
-            
-            <div class="work-gallery_02">    
+                    <div class="turn-step">
+                        <span class="turn-step-number">01</span>
+                        <div>
+                            <strong>首のボーンが先行して回転</strong>
+                            <p>Playerの方向に合わせて首を追従させる。</p>
+                        </div>
+                    </div>
+
+                    <div class="turn-step">
+                        <span class="turn-step-number">02</span>
+                        <div>
+                            <strong>胴体が時間差で追従</strong>
+                            <p>首の回転より遅れて胴体を回転させる。</p>
+                        </div>
+                    </div>
+
+                    <div class="turn-step">
+                        <span class="turn-step-number">03</span>
+                        <div>
+                            <strong>自然な振り向き動作</strong>
+                            <p>首と胴体の動きに差をつけ、重量感を表現する。</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 振り向き動作の動画 -->
+            <figure class="turn-video">
+                <video controls muted playsinline preload="metadata">
+                    <source src="../images/work01/Movies/TurnToTarget.mp4" type="video/mp4">
+                    お使いのブラウザは動画に対応していません。
+                </video>
+                <figcaption>③ 実際のゲーム内での振り向き動作</figcaption>
+            </figure>
+
+
+            <!-- <div class="work-gallery">
+
+                <img src="../images/work01/Turning_around.png" alt="Boss Enemy AI Screenshot">
 
                 <img src="../images/work01/InGame01.png" alt="Boss Enemy AI Screenshot">
 
             </div>
+
+            <div class="work-gallery_02">
+
+                <video controls muted playsinline>
+                    <source src="../images/work01/Movies/TurnToTarget.mp4" type="video/mp4">
+                    お使いのブラウザは動画に対応していません。
+                </video>
+
+            </div> -->
 
             <h4>歩き処理</h4>
 
             <p>
                 大型キャラクターらしい重量感を表現するため、Playerとの距離に応じて移動速度とアニメーションを切り替える処理を実装しました。<br>
                 また、前後だけでなく横や斜めにも移動させることで、Playerとの間合いを探るような動きを取り入れました。<br>
-                これにより、単調な接近動作をなくし、Playerの周囲を立ち回る大型ボスらしい動きを実現しました。            </p>
+                これにより、単調な接近動作をなくし、Playerの周囲を立ち回る大型ボスらしい動きを実現しました。 </p>
 
             <div class="work-gallery">
 
@@ -211,7 +271,7 @@
         </section>
 
 
-         <!-- 制作を通して学んだこと -->
+        <!-- 制作を通して学んだこと -->
         <section class="work-section">
 
             <h2>制作を通して学んだこと</h2>
@@ -235,7 +295,7 @@
             <h4>振り向き処理</h4>
 
             <p>
-               大型キャラクターを意識した動き、振り向く際に首から振り向きその後体がついてくるという動き
+                大型キャラクターを意識した動き、振り向く際に首から振り向きその後体がついてくるという動き
             </p>
 
             <div class="work-gallery">
@@ -271,6 +331,63 @@
         </div>
 
     </main>
+
+    <!-- 画像拡大表示用 -->
+    <div id="image-modal" class="image-modal">
+        <span class="modal-close">&times;</span>
+        <img id="modal-image" src="" alt="">
+    </div>
+
+    <script>
+
+        // HTML要素を取得
+        const modal = document.getElementById("image-modal");
+        const modalImage = document.getElementById("modal-image");
+        const closeButton = document.querySelector(".modal-close");
+
+        // 拡大対象の画像を取得
+        const images = document.querySelectorAll(".zoom-image");
+
+        // 画像をクリックしたとき
+        images.forEach(image => {
+
+            image.addEventListener("click", () => {
+
+                modalImage.src = image.src;
+                modalImage.alt = image.alt;
+
+                modal.style.display = "flex";
+
+            });
+
+        });
+
+        // 閉じるボタンをクリックしたとき
+        closeButton.addEventListener("click", () => {
+
+            modal.style.display = "none";
+
+        });
+
+        // 背景部分をクリックしたとき
+        modal.addEventListener("click", (event) => {
+
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+
+        });
+
+        // Escキーで閉じる
+        document.addEventListener("keydown", (event) => {
+
+            if (event.key === "Escape") {
+                modal.style.display = "none";
+            }
+
+        });
+
+    </script>
 
 </body>
 
