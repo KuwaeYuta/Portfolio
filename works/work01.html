@@ -139,20 +139,23 @@
             <p class="turn-intro">
                 大型キャラクターがPlayerへ振り向く際、全身が同時に回転すると動きが機械的に見えやすい点が課題でした。<br>
                 そこで、首と胴体の回転に時間差を設け、重量感のある振り向き動作を目指しました。
-                <!-- 大型キャラクターらしい重量感のある動きを表現するため、首が先に動き、その後に胴体が追従する振り向き処理を実装しました。<br>
-                首のボーンをPlayerの方向に追従させ、胴体の回転に時間差を設けました。<br>
-                これにより、Playerを注視しながら、自然でリアルな振り向き動作を実現しました。 -->
             </p>
 
             <!-- 振り向き処理：実際の画面と処理の流れ -->
             <div class="turn-overview">
 
-                <figure class="turn-image">
+                <!-- <figure class="turn-image">
                     <img src="../images/work01/Turning_around.png" alt="振り向き途中のBossEnemy" class="zoom-image">
                     <figcaption>① ゲーム内での振り向き動作</figcaption>
+                </figure> -->
+
+                <figure class="turn-image">
+                    <h5 class="turn-column-title"> ゲーム内での振り向き動作</h5>
+                    <!-- <h5 class="turn-column-title">処理の仕組み</h5> -->
+                    <img src="../images/work01/Turning_around.png" alt="振り向き途中のBossEnemy" class="zoom-image">
                 </figure>
 
-                <div class="turn-flow">
+                <!-- <div class="turn-flow">
                     <h5>② 処理の仕組み</h5>
 
                     <div class="turn-step">
@@ -178,6 +181,27 @@
                             <p>首と胴体の動きに差をつけ、重量感を表現する。</p>
                         </div>
                     </div>
+                </div> -->
+
+                <div class="turn-description">
+
+                    <h5 class="turn-column-title">処理の仕組み</h5>
+
+                    <div class="turn-step-text">
+                        <h6>01 首のボーンが先行して回転</h6>
+                        <p>Playerの方向に合わせて首を追従させる。</p>
+                    </div>
+
+                    <div class="turn-step-text">
+                        <h6>02 胴体が時間差で追従</h6>
+                        <p>首の回転より遅れて胴体を回転させる。</p>
+                    </div>
+
+                    <div class="turn-step-text">
+                        <h6>03 自然な振り向き動作</h6>
+                        <p>首と胴体の動きに差をつけ、重量感を表現する。</p>
+                    </div>
+
                 </div>
 
             </div>
