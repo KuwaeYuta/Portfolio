@@ -394,7 +394,7 @@ html {
 
 .work-gallery {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     /*grid-template-columns: 1fr;*/
     gap: 15px;
     margin-top: 25px;
@@ -409,7 +409,9 @@ html {
 
 .work-gallery img {
     width: 100%;
-    height: auto;
+    /* height: auto; */
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
     border-radius: 8px;
     display: block;
 }
@@ -688,6 +690,100 @@ html {
     cursor: pointer;
 }
 
+
+/* ========================================
+   ソースコード
+======================================== */
+
+pre {
+    margin: 0;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+pre code {
+    font-size: 14px;
+    line-height: 1.6;
+    font-family: Consolas, monospace;
+}
+
+/* ソースコードの表示設定 */
+.work-gallery pre {
+    margin: 0;
+    min-width: 0;
+    border-radius: 8px;
+
+   /* 画像と表示サイズを統一 */
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+     /* 表示範囲を超えた部分を非表示 */
+    overflow: hidden;
+
+    align-self: start;
+
+    /* 拡大カーソル */
+    cursor: zoom-in;
+
+    /* overflow-x: auto;
+    align-self: start; */
+}
+
+/* ソースコードの文字設定 */
+.work-gallery pre code {
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* ソースコード拡大表示の背景 */
+.code-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.9);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+/* 拡大表示するソースコード */
+.code-modal pre {
+    width: 90%;
+    max-height: 85vh;
+
+    /* 縦・横スクロールを有効化 */
+    overflow: auto;
+
+    background-color: #1e1e1e;
+    color: #ffffff;
+
+    padding: 30px;
+    border-radius: 8px;
+}
+
+/* 拡大時の文字サイズ */
+.code-modal pre code {
+    font-size: 18px;
+    line-height: 1.6;
+    font-family: Consolas, monospace;
+}
+
+/* 閉じるボタン */
+.code-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
 
 /* ========================================
    スマートフォン対応
