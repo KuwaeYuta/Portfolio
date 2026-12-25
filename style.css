@@ -180,6 +180,10 @@ html {
     flex-grow: 1;
 }
 
+body.modal-open {
+    overflow: hidden;
+}
+
 .btn-link {
     color: var(--accent-color);
     text-decoration: none;
@@ -209,10 +213,6 @@ html {
 
 /* ページ全体 */
 .work-container {
-    /* max-width: 1000px;
-     width: 100%; 
-    margin: 0 auto;
-    padding: 0 70px 25px; */
     max-width: 1400px;
     width: 100%;
     margin: 0 auto;
@@ -316,15 +316,10 @@ html {
 ======================================== */
 
 .work-section {
-    /* margin-bottom: 75px; */
     margin-bottom: 90px;
 }
 
 .work-section h2 {
-    /* font-size: 1.5rem;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-color); */
     font-size: 1.9rem;
     margin-bottom: 30px;
     padding-bottom: 12px;
@@ -332,23 +327,16 @@ html {
 }
 
 .work-section h3 {
-    /* font-size: 1.15rem;
-    margin: 30px 0 15px; */
     font-size: 1.45rem;
     margin: 40px 0 20px;
 }
 
 .work-section h4 {
-    /* font-size: 1rem;
-    margin: 30px 0 15px; */
     font-size: 1.2rem;
     margin: 30px 0 18px;
 }
 
 .work-section p {
-    /* font-size: 0.95rem;
-    line-height: 1.9;
-    margin-bottom: 20px; */
     font-size: 1.05rem;
     line-height: 1.9;
     margin-bottom: 24px;
@@ -359,15 +347,15 @@ html {
     margin-top: 30px;
 }
 
-.work-main-image img {
+.work-main-image img,
+.work-main-image video,
+.work-gallery_02 img,
+.work-gallery_02 video,
+.feature img,
+.feature video {
     display: block;
     width: 100%;
-    border-radius: 8px;
-}
-
-.work-main-image video {
-    display: block;
-    width: 100%;
+    height: auto;
     border-radius: 8px;
 }
 
@@ -395,7 +383,6 @@ html {
 .work-gallery {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    /*grid-template-columns: 1fr;*/
     gap: 15px;
     margin-top: 25px;
 }
@@ -409,203 +396,56 @@ html {
 
 .work-gallery img {
     width: 100%;
-    /* height: auto; */
     aspect-ratio: 16 / 9;
     object-fit: contain;
     border-radius: 8px;
     display: block;
 }
 
-.work-gallery_02 img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-}
-
-.work-gallery_02 video {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    display: block;
-}
 
 /* ========================================
-   振り向き処理の紹介レイアウト
+   実装紹介の共通フォーマット
 ======================================== */
+.feature {
+    margin-bottom: 50px;
+}
 
-.turn-intro {
-    max-width: 900px;
-    font-size: 1rem;
-    line-height: 1.9;
-    color: #333333;
+/* ①課題・目的 / ②処理の仕組み / ③実装結果 */
+.feature h5 {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    margin: 26px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.feature p {
+    margin-bottom: 12px;
+}
+
+/* 左：画像 / 右：説明文 */
+.feature-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
     margin-bottom: 22px;
 }
 
-/* 画像と処理フローを横並びにする */
-.turn-overview {
-    /* display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 25px;
-    align-items: stretch;
-    margin-top: 30px; */
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: stretch;
-    margin-top: 30px;
+.feature-row h6 {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 6px;
 }
 
-.turn-image {
-    /* margin: 0;
-    min-width: 0; */
-    margin: 0;
-    min-width: 0;
-}
-
-.turn-image img {
-    /* display: block;
-    width: 100%;
-    height: 100%;
-    max-height: 340px;
-    object-fit: cover;
-    border-radius: 8px; */
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: none;
-    object-fit: contain;
-    border-radius: 8px;
-}
-
-.turn-image figcaption,
-.turn-video figcaption {
-    margin-top: 12px;
+.feature figcaption {
+    margin-top: 8px;
     color: #555;
     font-size: 0.95rem;
 }
 
-/* 左右の見出しのデザインを統一 */
-.turn-column-title {
-    display: block;
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1.5;
-    margin: 0 0 22px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--accent-color);
-    color: #222222;
-}
-
-/* 処理の流れ */
-.turn-flow {
-    /* display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
-    padding: 20px;
-    background-color: #ffffff;
-    border-radius: 8px; */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 16px;
-    padding: 25px;
-    background-color: #ffffff;
-    border-radius: 8px;
-}
-
-.turn-flow h5 {
-    /* font-size: 1rem;
-    margin-bottom: 8px;
-    color: #222222; */
-    font-size: 1.15rem;
-    margin-bottom: 10px;
-    color: #222222;
-}
-
-.turn-step {
-    /* display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px;
-    background-color: #f3f2f7;
-    border-radius: 7px; */
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    padding: 18px;
-    background-color: #f3f2f7;
-    border-radius: 7px;
-}
-
-/* 右側：カードを使わず、見出しと説明文だけで構成 */
-.turn-step-text {
-    margin-bottom: 25px;
-}
-
-.turn-step-text h6 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.6;
-    margin: 0 0 6px;
-    color: #222222;
-}
-
-.turn-step-text p {
-    margin: 0;
-    color: #444444;
-    font-size: 1rem;
-    line-height: 1.8;
-}
-
-.turn-step-number {
-    flex: 0 0 32px;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background-color: #e9e3f7;
-    color: #5b4385;
-    font-size: 0.8rem;
-    font-weight: 700;
-}
-
-.turn-step strong {
-    /* display: block;
-    margin-bottom: 4px;
-    font-size: 1.5rem;
-    line-height: 1.5; */
-    display: block;
-    margin-bottom: 6px;
-    font-size: 1.25rem;
-    line-height: 1.5;
-}
-
-.turn-step p {
-    /* margin: 0;
-    color: #555555;
-    font-size: 0.82rem;
-    line-height: 1.6; */
-    margin: 0;
-    color: #555555;
-    font-size: 0.95rem;
-    line-height: 1.7;
-}
-
-/* 動作確認動画 */
-.turn-video {
-    margin: 35px 0 0;
-}
-
-.turn-video video {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    background-color: #000000;
+.feature video {
+    background-color: #000;
 }
 
 /* ========================================
@@ -657,7 +497,8 @@ html {
 }
 
 /* 拡大表示の背景 */
-.image-modal {
+.image-modal,
+.code-modal {
     display: none;
     position: fixed;
     z-index: 1000;
@@ -680,7 +521,8 @@ html {
 }
 
 /* 閉じるボタン */
-.modal-close {
+.modal-close,
+.code-modal-close {
     position: absolute;
     top: 20px;
     right: 35px;
@@ -708,48 +550,32 @@ pre code {
 }
 
 /* ソースコードの表示設定 */
-.work-gallery pre {
-    margin: 0;
+.work-gallery pre,
+.feature .zoom-code {
     min-width: 0;
-    border-radius: 8px;
-
-   /* 画像と表示サイズを統一 */
     width: 100%;
-    aspect-ratio: 16 / 9;
-
-     /* 表示範囲を超えた部分を非表示 */
     overflow: hidden;
-
     align-self: start;
-
-    /* 拡大カーソル */
     cursor: zoom-in;
+}
 
-    /* overflow-x: auto;
-    align-self: start; */
+.work-gallery pre {
+    aspect-ratio: 16 / 9;
+}
+
+/* 実装結果のコードは高さを抑え、クリックで全文を表示 */
+.feature .zoom-code {
+    max-height: 360px;
+    background-color: #1e1e1e;
+    color: #fff;
 }
 
 /* ソースコードの文字設定 */
-.work-gallery pre code {
-    font-family: Consolas, monospace;
+.work-gallery pre code,
+.feature .zoom-code code {
+    display: block;
     font-size: 15px;
-    line-height: 1.6;
     padding: 20px;
-}
-
-/* ソースコード拡大表示の背景 */
-.code-modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    inset: 0;
-
-    background-color: rgba(0, 0, 0, 0.9);
-
-    justify-content: center;
-    align-items: center;
-
-    padding: 30px;
 }
 
 /* 拡大表示するソースコード */
@@ -774,47 +600,9 @@ pre code {
     font-family: Consolas, monospace;
 }
 
-/* 閉じるボタン */
-.code-modal-close {
-    position: absolute;
-    top: 20px;
-    right: 35px;
-
-    color: white;
-    font-size: 40px;
-    cursor: pointer;
-}
-
 /* ========================================
    スマートフォン対応
 ======================================== */
-
-/* @media screen and (max-width: 600px) {
-
-    .work-container {
-        padding: 45px 20px;
-    }
-
-    .work-header {
-        margin-bottom: 60px;
-    }
-
-    .work-title {
-        font-size: 1.8rem;
-    }
-
-    .work-info {
-        gap: 25px;
-    }
-
-    .work-gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .work-section {
-        margin-bottom: 55px;
-    }
-} */
 
 /* タブレット対応 */
 @media screen and (max-width: 900px) {
@@ -823,8 +611,9 @@ pre code {
         padding: 0 35px 30px;
     }
 
-    .turn-overview {
+    .feature-row {
         grid-template-columns: 1fr;
+        gap: 16px;
     }
 }
 
@@ -871,16 +660,11 @@ pre code {
         font-size: 1rem;
     }
 
-    .turn-overview {
-        grid-template-columns: 1fr;
-        gap: 30px;
-    }
-
-    .turn-column-title {
+    .feature h5 {
         font-size: 1.15rem;
     }
 
-    .turn-step-text h6 {
+    .feature-row h6 {
         font-size: 1.05rem;
     }
 }

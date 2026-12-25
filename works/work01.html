@@ -114,28 +114,31 @@
 
             <h2>工夫したこと</h2>
 
-            <h3>1.Baseを活用した共通処理設計</h3>
+            <!-- 共通フォーマット：課題・目的 → 処理の仕組み → 実装結果 -->
+            <div class="feature">
+                <h3>1.Baseを活用した共通処理設計</h3>
 
-            <p>
-                複数のEnemyで処理を再利用できるように、チームで作成したBaseCharacterに共通処理を追加しました。<br>
-                振り向き処理に使用するデリゲートや関数、歩きに関する関数、初期化処理、State変更処理などを定義しました。<br>
-                また、StateをBaseCharacterに共通化することで、PlayerやEnemyなど、継承先のキャラクター間で同じ構造を利用できるようにしました。<br>
-                これにより、共通処理の重複を抑え、将来的なキャラクターの追加にも対応しやすい設計を目指しました。
-            </p>
+                <h5>① 課題・目的</h5>
+                <p>Bossで実装する処理のうち、他のキャラクターでも利用できるものを共通化し、処理の重複を抑えることを目指しました。</p>
 
-            <div class="work-gallery">
-
-                <div>
-
-                    <div class="turn-column-title">クラスの継承関係</div>
-                    <img src="../images/work01/Bas_UML.png" alt="Boss Enemy AI Screenshot" class="zoom-image">
-
+                <h5>② 実装内容</h5>
+                <div class="feature-row">
+                    <figure>
+                        <img src="../images/work01/Bas_UML.png" alt="BaseCharacterのクラス継承関係" class="zoom-image">
+                        <figcaption>クラスの継承関係</figcaption>
+                    </figure>
+                    <div>
+                        <h6>共通処理の集約</h6>
+                        <p>チームで作成したBaseCharacterに、振り向き処理で使用するデリゲートや関数、歩きに関する関数、初期化処理、State変更処理などを追加しました。</p>
+                        <h6>継承による再利用</h6>
+                        <p>PlayerやBoss、MobがBaseCharacterを継承することで、HPやStateなどの共通変数・処理を利用できる構成にしました。</p>
+                    </div>
                 </div>
 
-                <div>
-                    <div class="turn-column-title">ソースコード</div>
-                    <pre class="zoom-code"><code class ="language-cpp">
-// 共通変数
+                <h5>③ 実装結果</h5>
+                <p>共通処理をBaseCharacterに集約し、各キャラクター固有の処理と分けることで、将来的なキャラクターの追加にも対応しやすい設計にしました。</p>
+                <figure>
+                    <pre class="zoom-code"><code class="language-cpp">// 共通変数
 protected:
     float MaxHP;
     float CurrentHP;
@@ -206,89 +209,125 @@ void ATGS2026PlayerCharacter::OnHit(EHitReaction HitType, ABaseCharacter* Attack
 			break;
 		}
 	}
-}
-
-                </code></pre>
-                </div>
-
+}</code></pre>
+                    <figcaption>BaseCharacterと各キャラクターの実装例（クリックで拡大）</figcaption>
+                </figure>
             </div>
 
             <h3>2.キャラクターの動き</h3>
 
-            <h4>振り向き処理</h4>
+            <div class="feature">
+                <h4>振り向き処理</h4>
 
-            <p class="turn-intro">
-                大型キャラクターがPlayerへ振り向く際、全身が同時に回転すると動きが機械的に見えやすい点が課題でした。<br>
-                そこで、首と胴体の回転に時間差を設け、重量感のある振り向き動作を目指しました。
-            </p>
+                <h5>① 課題・目的</h5>
+                <p>大型キャラクターがPlayerへ振り向く際、全身が同時に回転すると動きが機械的に見えやすい点が課題でした。そこで、重量感のある自然な振り向き動作を目指しました。</p>
 
-            <!-- 振り向き処理：実際の画面と処理の流れ -->
-            <div class="turn-overview">
-
-                <figure class="turn-image">
-                    <h5 class="turn-column-title"> ゲーム内での振り向き動作</h5>
-                    <!-- <h5 class="turn-column-title">処理の仕組み</h5> -->
-                    <img src="../images/work01/Turning_around.png" alt="振り向き途中のBossEnemy" class="zoom-image">
-                </figure>
-
-                <div class="turn-description">
-
-                    <h5 class="turn-column-title">処理の仕組み</h5>
-
-                    <div class="turn-step-text">
-                        <h6>01 首のボーンが先行して回転</h6>
+                <h5>② 実装内容</h5>
+                <div class="feature-row">
+                    <figure>
+                        <img src="../images/work01/Turning_around.png" alt="振り向き途中のBossEnemy" class="zoom-image">
+                        <figcaption>ゲーム内での振り向き動作（クリックで拡大）</figcaption>
+                    </figure>
+                    <div>
+                        <h6>首のボーンが先行して回転</h6>
                         <p>Playerの方向に合わせて首を追従させる。</p>
-                    </div>
-
-                    <div class="turn-step-text">
-                        <h6>02 胴体が時間差で追従</h6>
+                        <h6>胴体が時間差で追従</h6>
                         <p>首の回転より遅れて胴体を回転させる。</p>
                     </div>
-
-                    <div class="turn-step-text">
-                        <h6>03 自然な振り向き動作</h6>
-                        <p>首と胴体の動きに差をつけ、重量感を表現する。</p>
-                    </div>
-
                 </div>
 
+                <h5>③ 実装結果</h5>
+                <p>首と胴体の回転に時間差を設けることで、大型キャラクターらしい重量感のある振り向き動作を実現しました。</p>
+                <figure>
+                    <video controls muted playsinline preload="metadata">
+                        <source src="../images/work01/Movies/TurnToTarget.mp4" type="video/mp4">
+                        お使いのブラウザは動画に対応していません。
+                    </video>
+                    <figcaption>実際のゲーム内での振り向き動作</figcaption>
+                </figure>
             </div>
 
-            <!-- 振り向き動作の動画 -->
-            <figure class="turn-video">
-                <video controls muted playsinline preload="metadata">
-                    <source src="../images/work01/Movies/TurnToTarget.mp4" type="video/mp4">
-                    お使いのブラウザは動画に対応していません。
-                </video>
-                <figcaption>実際のゲーム内での振り向き動作</figcaption>
-            </figure>
+            <div class="feature">
+                <h4>移動処理</h4>
 
+                <h5>① 課題・目的</h5>
+                <p>単調な接近動作をなくし、大型キャラクターらしい重量感と、Playerとの間合いを探るような動きの実現を目指しました。</p>
 
-            <h4>歩き処理</h4>
+                <h5>② 実装内容</h5>
+                <div class="feature-row">
+                    <figure>
+                        <img src="../images/work01/Work_BS_04.png" alt="移動アニメーションのBlend Space" class="zoom-image">
+                        <figcaption>Blend Spaceによる移動アニメーションの制御（クリックで拡大）</figcaption>
+                    </figure>
+                    <div>
+                        <h6>移動速度とアニメーションの切り替え</h6>
+                        <p>Playerとの距離に応じて移動速度を切り替え、Blend Spaceを用いて移動に合わせたアニメーションを再生します。</p>
+                    </div>
+                </div>
+                <div class="feature-row">
+                    <figure>
+                        <img src="../images/work01/Movement_text_02.png" alt="Bossの移動方向を示した図" class="zoom-image">
+                        <figcaption>Bossの移動方向（クリックで拡大）</figcaption>
+                    </figure>
+                    <div>
+                        <h6>Playerとの間合いを意識した移動</h6>
+                        <p>前後だけでなく横や斜めにも移動させ、Playerとの距離に応じた立ち回りを行うようにしました。</p>
+                    </div>
+                </div>
 
-            <p>
-                大型キャラクターらしい重量感を表現するため、Playerとの距離に応じて移動速度とアニメーションを切り替える処理を実装しました。<br>
-                また、前後だけでなく横や斜めにも移動させることで、Playerとの間合いを探るような動きを取り入れました。<br>
-                これにより、単調な接近動作をなくし、Playerの周囲を立ち回る大型ボスらしい動きを実現しました。 </p>
-
-            <div class="work-gallery">
-
-                <img src="../images/work01/Work_BS_03.png" alt="Boss Enemy AI Screenshot" class="zoom-image">
-
-                <img src="../images/work01/InGame01.png" alt="Boss Enemy AI Screenshot">
-
+                <h5>③ 実装結果</h5>
+                <p>単調な接近動作をなくし、Playerの周囲を立ち回る大型ボスらしい動きを実現しました。</p>
+                <figure>
+                    <video controls muted playsinline preload="metadata">
+                        <source src="../images/work01/Movies/Move.mp4" type="video/mp4">
+                        お使いのブラウザは動画に対応していません。
+                    </video>
+                    <figcaption>実際のゲーム内での移動処理</figcaption>
+                </figure>
             </div>
 
-              <!-- 振り向き動作の動画 -->
-            <figure class="turn-video">
-                <video controls muted playsinline preload="metadata">
-                    <source src="../images/work01/Movies/TurnToTarget.mp4" type="video/mp4">
-                    お使いのブラウザは動画に対応していません。
-                </video>
-                <figcaption>実際のゲーム内での振り向き動作</figcaption>
-            </figure>
 
-            <h4>距離に応じた攻撃処理</h4>
+
+            <div class="feature">
+                <h4>攻撃処理</h4>
+
+                <h5>① 課題・目的</h5>
+                <p> Bossの戦闘（攻撃）に変化を持たせるため、Playerとの距離に応じて攻撃を切り替える処理を実装しました。</p>
+
+                <h5>② 実装内容</h5>
+                <div class="feature-row">
+                    <figure>
+                        <img src="../images/work01/AttackRange.png" alt="攻撃のRange" class="zoom-image">
+                        <figcaption>Blend Spaceによる移動アニメーションの制御（クリックで拡大）</figcaption>
+                    </figure>
+                    <div>
+                        <h6>距離に応じた攻撃選択</h6>
+                        <p>Playerとの距離に応じて攻撃アニメーションを切り替え、距離に応じて適切な攻撃を行うようにしました。</p>
+                    </div>
+                </div>
+                <div class="feature-row">
+                    <figure>
+                        <img src="../images/work01/Movement_text_02.png" alt="Bossの移動方向を示した図" class="zoom-image">
+                        <figcaption>Bossの移動方向（クリックで拡大）</figcaption>
+                    </figure>
+                    <div>
+                        <h6>02 Playerとの間合いを意識した移動</h6>
+                        <p>前後だけでなく横や斜めにも移動させ、Playerとの距離に応じた立ち回りを行うようにしました。</p>
+                    </div>
+                </div>
+
+                <h5>③ 実装結果</h5>
+                <p> これにより、距離に適した攻撃を選択できるようになり、体力に応じて攻撃パターンも変化する戦闘を実現しました。</p>
+                <figure>
+                    <video controls muted playsinline preload="metadata">
+                        <source src="../images/work01/Movies/Move.mp4" type="video/mp4">
+                        お使いのブラウザは動画に対応していません。
+                    </video>
+                    <figcaption>実際のゲーム内での攻撃処理</figcaption>
+                </figure>
+            </div>
+
+            <!-- <h4>距離に応じた攻撃処理</h4>
 
             <p>
                 Bossの戦闘（攻撃）に変化を持たせるため、Playerとの距離に応じて攻撃を切り替える処理を実装しました。<br>
@@ -302,7 +341,7 @@ void ATGS2026PlayerCharacter::OnHit(EHitReaction HitType, ABaseCharacter* Attack
 
                 <img src="../images/work01/InGame01.png" alt="Boss Enemy AI Screenshot">
 
-            </div>
+            </div> -->
 
             <h4>Notifyを使用したアニメーション再生速度変更</h4>
 
@@ -400,117 +439,52 @@ void ATGS2026PlayerCharacter::OnHit(EHitReaction HitType, ABaseCharacter* Attack
 
     </main>
 
-    <!-- 画像拡大表示用 -->
+    <!-- 画像・ソースコード拡大表示用 -->
     <div id="image-modal" class="image-modal">
         <span class="modal-close">&times;</span>
         <img id="modal-image" src="" alt="">
     </div>
-
-    <script>
-
-        // HTML要素を取得
-        const modal = document.getElementById("image-modal");
-        const modalImage = document.getElementById("modal-image");
-        const closeButton = document.querySelector(".modal-close");
-
-        // 拡大対象の画像を取得
-        const images = document.querySelectorAll(".zoom-image");
-
-        // 画像をクリックしたとき
-        images.forEach(image => {
-
-            image.addEventListener("click", () => {
-
-                modalImage.src = image.src;
-                modalImage.alt = image.alt;
-
-                modal.style.display = "flex";
-
-            });
-
-        });
-
-        // 閉じるボタンをクリックしたとき
-        closeButton.addEventListener("click", () => {
-
-            modal.style.display = "none";
-
-        });
-
-        // 背景部分をクリックしたとき
-        modal.addEventListener("click", (event) => {
-
-            if (event.target === modal) {
-                modal.style.display = "none";
-            }
-
-        });
-
-        // Escキーで閉じる
-        document.addEventListener("keydown", (event) => {
-
-            if (event.key === "Escape") {
-                modal.style.display = "none";
-            }
-
-        });
-
-    </script>
-
-    <!-- ソースコード拡大表示用 -->
     <div id="code-modal" class="code-modal">
-
         <span class="code-modal-close">&times;</span>
-
         <pre id="modal-code"></pre>
-
     </div>
 
     <script>
+        function setupModal(modalId, targetSelector, closeSelector, showContent) {
+            const modal = document.getElementById(modalId);
 
-        // ソースコード拡大表示用のHTML要素を取得
-        const codeModal = document.getElementById("code-modal");
-        const modalCode = document.getElementById("modal-code");
-        const codeCloseButton = document.querySelector(".code-modal-close");
-
-        // 拡大対象のソースコードを取得
-        const codes = document.querySelectorAll(".zoom-code");
-
-        // ソースコードをクリックしたとき
-        codes.forEach(code => {
-
-            code.addEventListener("click", () => {
-
-                // ソースコードを拡大表示先にコピー
-                modalCode.innerHTML = code.innerHTML;
-
-                // 拡大表示
-                codeModal.style.display = "flex";
-
-                // スクロール位置を初期化
-                modalCode.scrollTop = 0;
-                modalCode.scrollLeft = 0;
-
-            });
-
-        });
-
-        // 閉じるボタンをクリックしたとき
-        codeCloseButton.addEventListener("click", () => {
-
-            codeModal.style.display = "none";
-
-        });
-
-        // 背景をクリックしたとき
-        codeModal.addEventListener("click", (event) => {
-
-            if (event.target === codeModal) {
-
-                codeModal.style.display = "none";
-
+            function close() {
+                modal.style.display = "none";
+                document.body.classList.remove("modal-open");
             }
 
+            document.querySelectorAll(targetSelector).forEach(target => {
+                target.addEventListener("click", () => {
+                    showContent(target);
+                    modal.style.display = "flex";
+                    document.body.classList.add("modal-open");
+                });
+            });
+
+            modal.querySelector(closeSelector).addEventListener("click", close);
+            modal.addEventListener("click", event => {
+                if (event.target === modal) close();
+            });
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && modal.style.display === "flex") close();
+            });
+        }
+
+        setupModal("image-modal", ".zoom-image", ".modal-close", image => {
+            const modalImage = document.getElementById("modal-image");
+            modalImage.src = image.src;
+            modalImage.alt = image.alt;
+        });
+
+        setupModal("code-modal", ".zoom-code", ".code-modal-close", code => {
+            const modalCode = document.getElementById("modal-code");
+            modalCode.innerHTML = code.innerHTML;
+            modalCode.scrollTop = modalCode.scrollLeft = 0;
         });
     </script>
 
